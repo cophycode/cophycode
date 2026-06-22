@@ -1,0 +1,147 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-acid: var(--acid);
+  --color-acid-soft: var(--acid-soft);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-destructive: oklch(0.6 0.22 25);
+  --color-input: var(--border);
+  --color-ring: var(--acid);
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 16px;
+}
+
+:root {
+  /* Editorial Noir */
+  --background: oklch(0.14 0.005 270);   /* near-black #0a0a0a */
+  --foreground: oklch(0.95 0.015 85);    /* warm cream #f5f1ea */
+  --cream: oklch(0.95 0.015 85);
+  --ink: oklch(0.14 0.005 270);
+  --acid: oklch(0.92 0.22 125);          /* acid lime #d4ff3a */
+  --acid-soft: oklch(0.92 0.22 125 / 0.18);
+  --muted: oklch(0.22 0.005 270);
+  --muted-foreground: oklch(0.62 0.01 270); /* #8a8a8a */
+  --border: oklch(0.95 0.015 85 / 0.12);
+  --card: oklch(0.17 0.005 270);
+  --card-foreground: oklch(0.95 0.015 85);
+  --primary: oklch(0.92 0.22 125);
+  --primary-foreground: oklch(0.14 0.005 270);
+  --secondary: oklch(0.22 0.005 270);
+  --secondary-foreground: oklch(0.95 0.015 85);
+  --accent: oklch(0.92 0.22 125);
+  --accent-foreground: oklch(0.14 0.005 270);
+  --popover: oklch(0.17 0.005 270);
+  --popover-foreground: oklch(0.95 0.015 85);
+  --radius: 4px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--acid);
+    color: var(--ink);
+  }
+
+  /* Hide native cursor when custom cursor active on desktop */
+  @media (hover: hover) and (pointer: fine) {
+    html.has-cursor,
+    html.has-cursor * {
+      cursor: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .noise {
+    position: relative;
+    isolation: isolate;
+  }
+  .noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.9'/></svg>");
+  }
+
+  .mesh-gradient {
+    background:
+      radial-gradient(60% 50% at 20% 20%, oklch(0.92 0.22 125 / 0.18) 0%, transparent 60%),
+      radial-gradient(40% 40% at 80% 30%, oklch(0.6 0.15 280 / 0.18) 0%, transparent 60%),
+      radial-gradient(50% 60% at 50% 90%, oklch(0.5 0.12 30 / 0.18) 0%, transparent 60%),
+      var(--background);
+  }
+
+  .ticker {
+    animation: ticker 40s linear infinite;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .marquee-pause:hover .ticker { animation-play-state: paused; }
+
+  .glass {
+    background: oklch(0.14 0.005 270 / 0.6);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--border);
+  }
+}
