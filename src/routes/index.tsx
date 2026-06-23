@@ -4,21 +4,23 @@ import { FeaturedWork } from "../components/FeaturedWork";
 import { Identity } from "../components/Identity";
 import { Expertise } from "../components/Expertise";
 import { Timeline } from "../components/Timeline";
+import { Pricing } from "../components/Pricing";
+import { WhyUs } from "../components/WhyUs";
 import { Testimonials } from "../components/Testimonials";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Shahan K — Graphic Designer & Image-Maker" },
+      { title: "cophycode. — Design. Develop. Grow." },
       {
         name: "description",
         content:
-          "Independent graphic designer crafting brand systems, editorial design and motion identities. Selected work from 2018 to today.",
+          "cophycode. is a lean creative & digital marketing agency helping small businesses, creators and startups build a strong online presence — websites, branding, SEO and growth.",
       },
-      { property: "og:title", content: "Shahan K — Graphic Designer" },
+      { property: "og:title", content: "cophycode. — Design. Develop. Grow." },
       {
         property: "og:description",
-        content: "Brand, editorial, motion and prompt direction by Shahan K.",
+        content: "Websites, branding, SEO and digital marketing — done right, by a lean creative studio.",
       },
     ],
   }),
@@ -29,10 +31,12 @@ function Index() {
   return (
     <>
       <Hero />
+      <Expertise />
       <FeaturedWork />
       <Identity />
-      <Expertise />
       <Timeline />
+      <Pricing />
+      <WhyUs />
       <Testimonials />
     </>
   );

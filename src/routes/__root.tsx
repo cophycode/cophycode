@@ -28,13 +28,13 @@ function NotFoundComponent() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-ink px-4 text-cream">
       <p className="font-display text-[14vw] leading-none">404</p>
       <p className="mt-2 text-xs uppercase tracking-[0.3em] text-muted-foreground">
-        Lost in the margins
+        Page not found
       </p>
       <Link
         to="/"
         className="mt-10 inline-flex items-center gap-3 rounded-full bg-acid px-6 py-3 text-xs uppercase tracking-[0.2em] text-ink"
       >
-        ← Back to index
+        ← Back home
       </Link>
     </div>
   );
@@ -78,18 +78,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Shahan K — Graphic Designer & Image-Maker" },
-      { name: "description", content: "Independent graphic designer crafting brand systems, editorial design and motion identities. Selected work 2018–now." },
-      { name: "author", content: "Shahan K" },
-      { property: "og:title", content: "Shahan K — Graphic Designer & Image-Maker" },
-      { property: "og:description", content: "Independent graphic designer crafting brand systems, editorial design and motion identities. Selected work 2018–now." },
+      { title: "cophycode. — Design. Develop. Grow." },
+      { name: "description", content: "cophycode. is a lean creative & digital marketing agency. Websites, branding, SEO and growth for small businesses, startups and creators." },
+      { name: "author", content: "cophycode." },
+      { property: "og:title", content: "cophycode. — Design. Develop. Grow." },
+      { property: "og:description", content: "Websites, branding, SEO and digital marketing — done right." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a0a0a" },
-      { name: "twitter:title", content: "Shahan K — Graphic Designer & Image-Maker" },
-      { name: "twitter:description", content: "Independent graphic designer crafting brand systems, editorial design and motion identities. Selected work 2018–now." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/05e4eee6-d854-4335-8e5d-ed7a7829fd59/id-preview-9d5651cb--ea5288d6-36e4-4acf-8c1e-12b0692c8b87.lovable.app-1782091749204.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/05e4eee6-d854-4335-8e5d-ed7a7829fd59/id-preview-9d5651cb--ea5288d6-36e4-4acf-8c1e-12b0692c8b87.lovable.app-1782091749204.png" },
+      { name: "twitter:title", content: "cophycode. — Design. Develop. Grow." },
+      { name: "twitter:description", content: "Websites, branding, SEO and digital marketing for small businesses & creators." },
     ],
     links: [{ rel: "stylesheet", href: appCss }],
   }),

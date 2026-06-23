@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const WORDS = ["Brand", "Editorial", "Motion", "Type", "Prompt", "Image"];
+const WORDS = ["Design", "Develop", "Grow", "Repeat"];
 
 export function Identity() {
   const ref = useRef<HTMLElement | null>(null);
@@ -34,7 +34,6 @@ export function Identity() {
           },
         );
 
-        // particles
         const dots = root.querySelectorAll<HTMLElement>("[data-dot]");
         dots.forEach((d, i) => {
           gsap.to(d, {
@@ -54,29 +53,20 @@ export function Identity() {
   }, []);
 
   return (
-    <section
-      ref={ref}
-      className="relative overflow-hidden bg-background py-32 md:py-48"
-    >
-      {/* particles */}
+    <section ref={ref} className="relative overflow-hidden bg-background py-32 md:py-48">
       <div className="pointer-events-none absolute inset-0">
         {Array.from({ length: 24 }).map((_, i) => (
           <span
             key={i}
             data-dot
             className="absolute h-1 w-1 rounded-full bg-acid/40"
-            style={{
-              left: `${(i * 37) % 100}%`,
-              top: `${(i * 53) % 100}%`,
-            }}
+            style={{ left: `${(i * 37) % 100}%`, top: `${(i * 53) % 100}%` }}
           />
         ))}
       </div>
 
       <div className="relative mx-auto max-w-[1600px] px-6 md:px-10">
-        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-          ( Identity )
-        </p>
+        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">( Manifesto )</p>
 
         <div className="mt-10 space-y-1 font-display text-[clamp(3rem,12vw,12rem)] leading-[0.85] text-cream">
           {WORDS.map((w, i) => (
@@ -95,11 +85,11 @@ export function Identity() {
 
         <div className="mt-16 grid gap-10 md:grid-cols-12">
           <p className="text-sm uppercase tracking-[0.3em] text-muted-foreground md:col-span-3">
-            Manifesto
+            Our promise
           </p>
           <p className="font-display text-2xl leading-snug text-cream md:col-span-9 md:text-4xl">
-            Design is the discipline of paying attention. Every glyph, every
-            margin, every silent millisecond &mdash; <em className="text-acid">on purpose</em>.
+            Small studio, big standards. We build websites and brands the way a
+            premium agency would &mdash; <em className="text-acid">without the premium overhead</em>.
           </p>
         </div>
       </div>

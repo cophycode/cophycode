@@ -3,27 +3,39 @@ import { useEffect, useRef } from "react";
 const SERVICES = [
   {
     n: "01",
-    title: "Brand Identity",
-    text: "Logomarks, visual systems, brand guidelines and rollout. Built for longevity.",
-    tags: ["Logo", "System", "Guidelines"],
+    title: "Web Design & Dev",
+    text: "Fast, modern websites that load in a blink and convert visitors into customers. Built on production-grade stacks.",
+    tags: ["React", "Next.js", "CMS", "Speed"],
   },
   {
     n: "02",
-    title: "Editorial Design",
-    text: "Magazines, books and long-form layouts. Typography that earns the page.",
-    tags: ["Print", "Layout", "Type"],
+    title: "Branding & Identity",
+    text: "Logos, visual systems and brand guidelines that make small teams look like industry leaders.",
+    tags: ["Logo", "System", "Guidelines"],
   },
   {
     n: "03",
-    title: "Motion / Reels",
-    text: "Brand motion kits, title sequences and social reels. Animation with intent.",
-    tags: ["GSAP", "AfterFX", "Reels"],
+    title: "Graphic Design",
+    text: "Social creatives, pitch decks, packaging and print — the everyday visual layer of your brand.",
+    tags: ["Social", "Print", "Decks"],
   },
   {
     n: "04",
-    title: "Prompt Direction",
-    text: "Generative image direction, model prompting and curation for campaigns.",
-    tags: ["AI", "Curation", "Image"],
+    title: "SEO — Basic & Technical",
+    text: "On-page, technical and content SEO foundations so people actually find what you built.",
+    tags: ["On-page", "Technical", "Audit"],
+  },
+  {
+    n: "05",
+    title: "Digital Marketing",
+    text: "Lean marketing support — campaigns, copy, ads setup and content systems that compound.",
+    tags: ["Ads", "Content", "Email"],
+  },
+  {
+    n: "06",
+    title: "Maintenance & Growth",
+    text: "Ongoing iteration, A/B tests and performance work to keep your site shipping results month over month.",
+    tags: ["Care", "A/B", "Analytics"],
   },
 ];
 
@@ -58,7 +70,6 @@ export function Expertise() {
           },
         );
 
-        // 3D tilt on each card
         cards.forEach((card) => {
           const onMove = (e: MouseEvent) => {
             const r = card.getBoundingClientRect();
@@ -84,23 +95,21 @@ export function Expertise() {
   }, []);
 
   return (
-    <section ref={ref} className="relative bg-ink py-24 md:py-36">
+    <section ref={ref} id="services" className="relative bg-ink py-24 md:py-36">
       <div className="mx-auto max-w-[1600px] px-6 md:px-10">
         <div className="flex items-end justify-between">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-              ( Practice )
-            </p>
+            <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">( Services )</p>
             <h2 className="mt-4 font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] text-cream">
-              Four ways <em className="text-acid italic">we work</em>
+              What we <em className="text-acid italic">do best</em>
             </h2>
           </div>
           <span className="hidden text-sm text-muted-foreground md:block">
-            Available Q1 — Q2 2026
+            Six lean offerings · One studio
           </span>
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
+        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => (
             <article
               key={s.n}
@@ -119,9 +128,7 @@ export function Expertise() {
               </div>
 
               <div>
-                <h3 className="font-display text-4xl text-cream md:text-5xl">
-                  {s.title}
-                </h3>
+                <h3 className="font-display text-3xl text-cream md:text-4xl">{s.title}</h3>
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
                   {s.text}
                 </p>

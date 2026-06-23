@@ -5,10 +5,10 @@ import { MagneticButton } from "../components/MagneticButton";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Shahan K" },
-      { name: "description", content: "Start a project with Shahan K. Brand, editorial, motion and prompt direction commissions." },
-      { property: "og:title", content: "Contact — Shahan K" },
-      { property: "og:description", content: "Start a project — currently booking Q1/Q2 2026." },
+      { title: "Contact — cophycode." },
+      { name: "description", content: "Start a project with cophycode. — websites, branding, SEO and digital marketing for small businesses and creators." },
+      { property: "og:title", content: "Contact — cophycode." },
+      { property: "og:description", content: "Tell us about your project. We reply within 24 hours." },
     ],
   }),
   component: Contact,
@@ -69,15 +69,13 @@ function Contact() {
       </div>
 
       <div className="relative mx-auto max-w-[1600px] px-6 md:px-10">
-        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-          ( Contact · 004 )
-        </p>
+        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">( Contact · 05 )</p>
         <h1 className="mt-6 font-display text-[clamp(3rem,12vw,12rem)] leading-[0.88] text-cream">
-          Say <em className="italic text-acid">hello</em>.
+          Let&rsquo;s <em className="italic text-acid">build it</em>.
         </h1>
         <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-          I&rsquo;m booking new work for Q1 / Q2 2026. Tell me about the
-          project — even if it&rsquo;s still half-formed.
+          Tell us about your business and what you want to ship. We reply within
+          24 hours — usually with a clear next step and rough timeline.
         </p>
 
         <div className="mt-20 grid gap-16 md:grid-cols-12">
@@ -85,25 +83,36 @@ function Contact() {
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Email</p>
               <a
-                href="mailto:hello@shahan.studio"
+                href="mailto:hello@cophycode.com"
                 data-cursor="link"
                 data-cursor-text="Copy"
                 className="mt-2 block font-display text-3xl text-cream"
               >
-                hello@shahan.studio
+                hello@cophycode.com
+              </a>
+            </div>
+            <div>
+              <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">WhatsApp</p>
+              <a
+                href="#"
+                data-cursor="link"
+                data-cursor-text="Chat"
+                className="mt-2 block font-display text-2xl text-cream"
+              >
+                +91 · on request
               </a>
             </div>
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Studio</p>
-              <p className="mt-2 text-cream">Kochi, Kerala · IN</p>
+              <p className="mt-2 text-cream">Remote · India</p>
               <p className="text-sm text-muted-foreground">GMT +5:30</p>
             </div>
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Elsewhere</p>
               <ul className="mt-2 space-y-1 text-cream">
                 <li><a href="#" data-cursor="hover">Instagram ↗</a></li>
-                <li><a href="#" data-cursor="hover">Behance ↗</a></li>
-                <li><a href="#" data-cursor="hover">Are.na ↗</a></li>
+                <li><a href="#" data-cursor="hover">LinkedIn ↗</a></li>
+                <li><a href="#" data-cursor="hover">Dribbble ↗</a></li>
               </ul>
             </div>
           </div>
@@ -116,8 +125,8 @@ function Contact() {
                   Message <em className="italic text-acid">received</em>
                 </h3>
                 <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-                  I read every note personally and reply within two working
-                  days. Thanks for reaching out.
+                  Thanks for reaching out. We&rsquo;ll reply within one working
+                  day with next steps.
                 </p>
               </div>
             ) : (
@@ -126,7 +135,7 @@ function Contact() {
                   <input
                     required
                     className="w-full border-b border-border bg-transparent py-3 text-2xl text-cream outline-none transition-colors focus:border-acid"
-                    placeholder="Aanya R."
+                    placeholder="Priya M."
                   />
                 </Field>
                 <Field label="Email" data-field>
@@ -134,33 +143,46 @@ function Contact() {
                     type="email"
                     required
                     className="w-full border-b border-border bg-transparent py-3 text-2xl text-cream outline-none focus:border-acid"
-                    placeholder="you@studio.com"
+                    placeholder="you@business.com"
                   />
                 </Field>
-                <Field label="Project type" data-field>
+                <Field label="What do you need?" data-field>
                   <div className="flex flex-wrap gap-2 pt-3">
-                    {["Brand", "Editorial", "Motion", "Prompt", "Other"].map((t) => (
+                    {["Website", "Branding", "Graphic Design", "SEO", "Marketing", "Other"].map((t) => (
                       <label
                         key={t}
                         className="cursor-pointer rounded-full border border-cream/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-cream/70 transition-all has-[:checked]:border-acid has-[:checked]:bg-acid has-[:checked]:text-ink"
                       >
-                        <input type="radio" name="type" value={t} className="sr-only" />
+                        <input type="checkbox" name="type" value={t} className="sr-only" />
                         {t}
                       </label>
                     ))}
                   </div>
                 </Field>
-                <Field label="Tell me about it" data-field>
+                <Field label="Budget range" data-field>
+                  <div className="flex flex-wrap gap-2 pt-3">
+                    {["< ₹5k", "₹5k–10k", "₹10k–25k", "₹25k+", "Not sure"].map((t) => (
+                      <label
+                        key={t}
+                        className="cursor-pointer rounded-full border border-cream/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-cream/70 transition-all has-[:checked]:border-acid has-[:checked]:bg-acid has-[:checked]:text-ink"
+                      >
+                        <input type="radio" name="budget" value={t} className="sr-only" />
+                        {t}
+                      </label>
+                    ))}
+                  </div>
+                </Field>
+                <Field label="Tell us about your project" data-field>
                   <textarea
                     rows={4}
                     required
                     className="w-full resize-none border-b border-border bg-transparent py-3 text-xl text-cream outline-none focus:border-acid"
-                    placeholder="A small magazine. Six issues a year. Looking for..."
+                    placeholder="A small coffee brand. Need a website + logo + Instagram setup..."
                   />
                 </Field>
                 <div data-field className="pt-4">
                   <MagneticButton variant="primary" type="submit">
-                    Send message <span>↗</span>
+                    Send inquiry <span>↗</span>
                   </MagneticButton>
                 </div>
               </form>

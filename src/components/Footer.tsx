@@ -11,7 +11,7 @@ export function Footer() {
               ( Let&rsquo;s build )
             </p>
             <h2 className="mt-6 font-display text-[clamp(3rem,8vw,7rem)] leading-[0.95] text-cream">
-              Something <em className="text-acid not-italic">unforgettable</em>.
+              Your next <em className="text-acid not-italic">launch</em>.
             </h2>
             <Link
               to="/contact"
@@ -19,18 +19,19 @@ export function Footer() {
               data-cursor-text="Write"
               className="mt-10 inline-flex items-center gap-3 text-base uppercase tracking-[0.2em] text-cream"
             >
-              hello@shahan.studio
+              hello@cophycode.com
               <span className="h-px w-12 bg-acid transition-all group-hover:w-20" />
             </Link>
           </div>
 
           <div className="grid grid-cols-2 gap-10 md:col-span-6">
             <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Index</p>
+              <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Studio</p>
               <ul className="mt-5 space-y-2 text-cream">
                 <li><Link to="/" data-cursor="hover">Home</Link></li>
+                <li><Link to="/services" data-cursor="hover">Services</Link></li>
                 <li><Link to="/projects" data-cursor="hover">Work</Link></li>
-                <li><Link to="/about" data-cursor="hover">Studio</Link></li>
+                <li><Link to="/pricing" data-cursor="hover">Pricing</Link></li>
                 <li><Link to="/contact" data-cursor="hover">Contact</Link></li>
               </ul>
             </div>
@@ -38,24 +39,24 @@ export function Footer() {
               <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Elsewhere</p>
               <ul className="mt-5 space-y-2 text-cream">
                 <li><a href="#" data-cursor="hover">Instagram</a></li>
-                <li><a href="#" data-cursor="hover">Behance</a></li>
-                <li><a href="#" data-cursor="hover">Are.na</a></li>
-                <li><a href="#" data-cursor="hover">Read.cv</a></li>
+                <li><a href="#" data-cursor="hover">LinkedIn</a></li>
+                <li><a href="#" data-cursor="hover">Dribbble</a></li>
+                <li><a href="#" data-cursor="hover">GitHub</a></li>
               </ul>
             </div>
           </div>
         </div>
 
         <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 text-xs uppercase tracking-[0.2em] text-muted-foreground md:flex-row md:items-center">
-          <span>© {year} Shahan K — Independent Studio</span>
-          <span>Made with intent · Kerala, IN</span>
+          <span>© {year} cophycode. — Design. Develop. Grow.</span>
+          <span>Built with intent · India</span>
         </div>
       </div>
 
       <div className="relative overflow-hidden">
         <div className="ticker flex whitespace-nowrap font-display text-[18vw] leading-none text-cream/[0.06]">
-          <span className="px-8">Shahan K · Graphic Design · Brand Systems · Motion ·</span>
-          <span className="px-8">Shahan K · Graphic Design · Brand Systems · Motion ·</span>
+          <span className="px-8">cophycode · Design · Develop · Grow ·</span>
+          <span className="px-8">cophycode · Design · Develop · Grow ·</span>
         </div>
       </div>
     </footer>

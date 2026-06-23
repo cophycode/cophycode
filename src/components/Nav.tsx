@@ -2,10 +2,11 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  { to: "/", label: "Index", n: "01" },
-  { to: "/projects", label: "Work", n: "02" },
-  { to: "/about", label: "Studio", n: "03" },
-  { to: "/contact", label: "Contact", n: "04" },
+  { to: "/", label: "Home", n: "01" },
+  { to: "/services", label: "Services", n: "02" },
+  { to: "/projects", label: "Work", n: "03" },
+  { to: "/pricing", label: "Pricing", n: "04" },
+  { to: "/contact", label: "Contact", n: "05" },
 ] as const;
 
 export function Nav() {
@@ -28,19 +29,14 @@ export function Nav() {
         scrolled ? "py-3" : "py-6"
       }`}
     >
-      <div
-        className={`mx-auto flex max-w-[1600px] items-center justify-between px-6 transition-all duration-500 md:px-10 ${
-          scrolled ? "" : ""
-        }`}
-      >
+      <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 transition-all duration-500 md:px-10">
         <Link
           to="/"
           data-cursor="hover"
-          className="flex items-baseline gap-2 font-display text-2xl leading-none tracking-tight text-cream"
+          className="flex items-baseline gap-1 font-display text-2xl leading-none tracking-tight text-cream"
         >
-          <span>Shahan</span>
+          <span>cophycode</span>
           <span className="text-acid">.</span>
-          <span className="text-xs font-sans uppercase tracking-[0.3em] text-muted-foreground">K</span>
         </Link>
 
         <nav className="hidden items-center gap-1 rounded-full border border-cream/15 bg-ink/40 px-2 py-2 backdrop-blur-md md:flex">
@@ -68,7 +64,7 @@ export function Nav() {
         <div className="hidden items-center gap-3 md:flex">
           <span className="h-1.5 w-1.5 rounded-full bg-acid animate-pulse" />
           <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            Available · 2026
+            Booking · 2026
           </span>
         </div>
 
@@ -83,7 +79,6 @@ export function Nav() {
         </button>
       </div>
 
-      {/* Mobile drawer */}
       <div
         className={`fixed inset-0 z-40 origin-top bg-ink transition-transform duration-500 md:hidden ${
           open ? "scale-y-100" : "scale-y-0"

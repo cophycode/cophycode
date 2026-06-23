@@ -1,25 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import portrait from "../assets/portrait.jpg";
 import { Reveal } from "../components/Reveal";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "Studio — Shahan K" },
-      { name: "description", content: "About Shahan K — independent graphic designer based in Kerala, India. Practice, process and philosophy." },
-      { property: "og:title", content: "Studio — Shahan K" },
-      { property: "og:description", content: "Practice, process and philosophy." },
+      { title: "Studio — cophycode." },
+      { name: "description", content: "About cophycode. — a lean creative & digital marketing agency helping small businesses and creators build premium digital brands." },
+      { property: "og:title", content: "Studio — cophycode." },
+      { property: "og:description", content: "Lean studio. Premium standards. Built to help small brands grow." },
     ],
   }),
   component: About,
 });
 
 const STATS = [
-  { v: 42, label: "Projects shipped" },
-  { v: 18, label: "Studios trusted" },
-  { v: 7, label: "Years independent" },
-  { v: 3, label: "Awards collected" },
+  { v: 38, label: "Websites shipped" },
+  { v: 24, label: "Brands launched" },
+  { v: 96, label: "Avg. PageSpeed" },
+  { v: 7, label: "Day avg. delivery" },
 ];
 
 function CountUp({ to }: { to: number }) {
@@ -55,22 +54,22 @@ function About() {
   return (
     <div className="bg-background pb-32 pt-32">
       <section className="mx-auto max-w-[1600px] px-6 md:px-10">
-        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">( About · 003 )</p>
+        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">( About · 03 )</p>
         <h1 className="mt-6 font-display text-[clamp(3rem,11vw,11rem)] leading-[0.88] text-cream">
-          A designer who <em className="italic text-acid">reads the brief</em> twice.
+          A studio that <em className="italic text-acid">ships</em>.
         </h1>
 
         <div className="mt-20 grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <div className="relative overflow-hidden rounded-sm border border-border">
-              <img
-                src={portrait}
-                alt="Shahan K portrait"
-                loading="lazy"
-                className="aspect-[3/4] w-full object-cover grayscale"
-              />
+            <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-border bg-card">
+              <div className="absolute inset-0 mesh-gradient opacity-80" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="font-display text-[18vw] leading-none text-cream md:text-[10vw]">
+                  cc<span className="text-acid">.</span>
+                </span>
+              </div>
               <div className="absolute bottom-3 left-3 text-[10px] uppercase tracking-[0.3em] text-cream/80">
-                Shahan K · 1996
+                cophycode · est. 2025
               </div>
             </div>
           </div>
@@ -78,23 +77,25 @@ function About() {
           <div className="space-y-6 text-lg leading-relaxed text-cream/85 md:col-span-7">
             <Reveal>
               <p>
-                I&rsquo;m an independent graphic designer based in Kerala, India.
-                I work with founders, editors and small teams on brand systems,
-                printed matter and the slow craft of typography.
+                <span className="text-cream">cophycode.</span> is a lean creative
+                &amp; digital marketing agency. We help small businesses,
+                creators and student-led brands look as good online as the
+                companies they admire.
               </p>
             </Reveal>
             <Reveal delay={0.1}>
               <p>
-                My practice sits between the analogue and the algorithmic. I
-                still draw with mechanical pencils. I also prompt image models
-                like a director casts a film. The tool is never the point.
+                We&rsquo;re built around three jobs: <em className="text-acid">design</em>{" "}
+                that earns trust, <em className="text-acid">development</em> that
+                actually performs, and <em className="text-acid">growth</em> that
+                compounds — SEO, content, and the boring-but-vital marketing
+                stack.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <p>
-                When the studio is quiet I make zines, run printmaking
-                workshops, and write occasionally about the discipline of
-                paying attention.
+                No bloated retainers, no 12-person meetings. Direct line to the
+                people doing the work — and a clear price before we start.
               </p>
             </Reveal>
           </div>
@@ -117,16 +118,16 @@ function About() {
       </section>
 
       <section className="mx-auto mt-32 max-w-[1600px] px-6 md:px-10">
-        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">( Process )</p>
+        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">( Who we work with )</p>
         <h2 className="mt-4 font-display text-[clamp(2.5rem,6vw,5rem)] text-cream">
-          Four <em className="italic text-acid">slow</em> steps
+          Built for <em className="italic text-acid">small &amp; ambitious</em>
         </h2>
         <ol className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {[
-            { n: "01", t: "Listen", d: "We talk. I ask uncomfortable questions about the audience and the ambition." },
-            { n: "02", t: "Sketch", d: "Reference, paper, broad strokes. Before any pixel touches a screen." },
-            { n: "03", t: "Refine", d: "Iterate in tight loops. Bring the team in. Defend every decision." },
-            { n: "04", t: "Ship", d: "Hand-off with guidelines, source files and rollout support." },
+            { n: "01", t: "Small businesses", d: "Local shops, salons, restaurants, studios — getting online with confidence." },
+            { n: "02", t: "Startups", d: "Pre-seed to Series A teams that need a landing page, brand or full marketing site." },
+            { n: "03", t: "Creators", d: "Personal brands, coaches and authors who need a serious online home." },
+            { n: "04", t: "Student-led orgs", d: "Clubs, fests and campus startups that punch above their weight." },
           ].map((s) => (
             <Reveal key={s.n} className="rounded-sm border border-border bg-card p-6">
               <p className="font-mono text-xs text-muted-foreground">{s.n}</p>

@@ -8,10 +8,10 @@ import work4 from "../assets/work-4.jpg";
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Work — Shahan K" },
-      { name: "description", content: "Selected projects: brand systems, editorial design, motion and image-making." },
-      { property: "og:title", content: "Work — Shahan K" },
-      { property: "og:description", content: "Selected projects 2018–now." },
+      { title: "Work — cophycode." },
+      { name: "description", content: "Selected websites, brands and growth work shipped by cophycode. for small businesses, startups and creators." },
+      { property: "og:title", content: "Work — cophycode." },
+      { property: "og:description", content: "Selected work 2024–now." },
     ],
   }),
   component: ProjectsPage,
@@ -19,22 +19,22 @@ export const Route = createFileRoute("/projects")({
 
 type Project = {
   id: string; n: string; title: string; client: string; year: string;
-  tag: "Brand" | "Editorial" | "Motion" | "Type";
+  tag: "Website" | "Branding" | "SEO" | "Graphic";
   img: string;
 };
 
 const PROJECTS: Project[] = [
-  { id: "lumen", n: "01", title: "Lumen Rebrand", client: "Lumen Labs", year: "2025", tag: "Brand", img: work1 },
-  { id: "helio", n: "02", title: "Helio Press Vol.7", client: "Helio Press", year: "2024", tag: "Editorial", img: work2 },
-  { id: "flunr", n: "03", title: "Flunr Poster Series", client: "Self-initiated", year: "2024", tag: "Type", img: work3 },
-  { id: "hebsene", n: "04", title: "Hebsene Magazine", client: "Hebsene", year: "2023", tag: "Editorial", img: work4 },
-  { id: "field", n: "05", title: "Field Notes Identity", client: "Field Studio", year: "2024", tag: "Brand", img: work1 },
-  { id: "kerala", n: "06", title: "Kerala Film Title", client: "Mira Films", year: "2025", tag: "Motion", img: work3 },
-  { id: "orbital", n: "07", title: "Orbital Type", client: "Self-initiated", year: "2023", tag: "Type", img: work2 },
-  { id: "noor", n: "08", title: "Noor Hotel Suite", client: "Noor Hospitality", year: "2025", tag: "Brand", img: work4 },
+  { id: "verra",     n: "01", title: "Verra Studio",        client: "Verra Co.",         year: "2025", tag: "Website",  img: work1 },
+  { id: "northbean", n: "02", title: "Northbean Coffee",    client: "Northbean Roasters",year: "2025", tag: "Website",  img: work2 },
+  { id: "lumen",     n: "03", title: "Lumen Wellness",      client: "Lumen Labs",        year: "2024", tag: "Branding", img: work3 },
+  { id: "helio",     n: "04", title: "Helio Magazine CMS",  client: "Helio Press",       year: "2024", tag: "Website",  img: work4 },
+  { id: "field",     n: "05", title: "Field Notes Identity",client: "Field Studio",      year: "2024", tag: "Branding", img: work1 },
+  { id: "noor",      n: "06", title: "Noor Boutique SEO",   client: "Noor Hospitality",  year: "2025", tag: "SEO",      img: work3 },
+  { id: "campus",    n: "07", title: "Campus Fest Posters", client: "Student Council",   year: "2024", tag: "Graphic",  img: work2 },
+  { id: "atlas",     n: "08", title: "Atlas Studio Brand",  client: "Atlas Studio",      year: "2025", tag: "Branding", img: work4 },
 ];
 
-const FILTERS = ["All", "Brand", "Editorial", "Motion", "Type"] as const;
+const FILTERS = ["All", "Website", "Branding", "SEO", "Graphic"] as const;
 
 function ProjectsPage() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
@@ -104,7 +104,6 @@ function ProjectsPage() {
           ))}
         </h1>
 
-        {/* Filters */}
         <div className="mt-12 flex flex-wrap items-center gap-2">
           {FILTERS.map((f) => (
             <button
@@ -122,11 +121,7 @@ function ProjectsPage() {
           ))}
         </div>
 
-        {/* Grid */}
-        <div
-          ref={gridRef}
-          className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
+        <div ref={gridRef} className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((p, i) => (
             <article
               key={p.id}
@@ -151,9 +146,7 @@ function ProjectsPage() {
                   <p className="text-[10px] uppercase tracking-[0.3em] text-acid">
                     {p.tag} · {p.year}
                   </p>
-                  <h3 className="mt-2 font-display text-3xl text-cream md:text-4xl">
-                    {p.title}
-                  </h3>
+                  <h3 className="mt-2 font-display text-3xl text-cream md:text-4xl">{p.title}</h3>
                   <p className="mt-1 text-xs text-muted-foreground">{p.client}</p>
                 </div>
                 <span className="font-mono text-xs text-cream/60">{p.n}</span>

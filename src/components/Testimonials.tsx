@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 
 const QUOTES = [
-  { q: "Shahan reads briefs like a novelist. The work comes back richer than expected.", a: "Aanya R.", r: "Founder, Lumen" },
-  { q: "Rare to find someone who can move between typography and motion this cleanly.", a: "Mark D.", r: "ECD, Helio" },
-  { q: "Calm under deadline. Honest in the work. We'll keep coming back.", a: "Ishita P.", r: "Editor, Hebsene" },
-  { q: "Made our brand feel inevitable. That's the highest compliment.", a: "Jonas V.", r: "Co-founder, Field" },
-  { q: "Generous, precise, and unusually opinionated. The work is better for it.", a: "Priya M.", r: "Curator" },
+  { q: "cophycode rebuilt our site in three weeks. Inquiries doubled the month after launch.", a: "Aanya R.", r: "Founder, Verra Studio" },
+  { q: "Rare to find a team this fast that still cares about the details. Our brand finally feels premium.", a: "Mark D.", r: "Owner, Northbean Coffee" },
+  { q: "Calm under deadline, honest in the work. They feel like an in-house team, not a vendor.", a: "Ishita P.", r: "Editor, Helio Magazine" },
+  { q: "From logo to launch to SEO — one studio, one invoice, zero handoff pain.", a: "Jonas V.", r: "Co-founder, Lumen Wellness" },
+  { q: "Made our small shop look like a national brand. Worth every rupee.", a: "Priya M.", r: "Owner, Local Boutique" },
 ];
 
 export function Testimonials() {
@@ -30,12 +30,7 @@ export function Testimonials() {
             y: i % 2 ? 60 : -60,
             rotate: i % 2 ? -3 : 3,
             ease: "none",
-            scrollTrigger: {
-              trigger: root,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1,
-            },
+            scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: 1 },
           });
         });
       });
@@ -47,11 +42,9 @@ export function Testimonials() {
   return (
     <section ref={ref} className="relative overflow-hidden bg-ink py-32">
       <div className="mx-auto max-w-[1600px] px-6 md:px-10">
-        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-          ( Kind words )
-        </p>
+        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">( Clients )</p>
         <h2 className="mt-4 font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] text-cream">
-          From the <em className="italic text-acid">desks of</em>
+          Words from <em className="italic text-acid">the people we built for</em>
         </h2>
 
         <div className="mt-20 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
