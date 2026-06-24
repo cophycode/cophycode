@@ -1,61 +1,10 @@
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { MagneticButton } from "./MagneticButton";
-
-const PACKAGES = [
-  {
-    n: "01",
-    name: "Launch Website",
-    price: "₹4,999",
-    tagline: "Get online, fast.",
-    features: [
-      "Up to 3 pages",
-      "Mobile-responsive design",
-      "Contact form + WhatsApp",
-      "Basic on-page SEO",
-      "1 round of revisions",
-      "Delivery in 7 days",
-    ],
-    cta: "Start small",
-    featured: false,
-  },
-  {
-    n: "02",
-    name: "Business Website",
-    price: "₹9,999",
-    tagline: "The complete online home.",
-    features: [
-      "Up to 7 custom pages",
-      "Custom brand-aligned design",
-      "Blog or CMS setup",
-      "Technical + on-page SEO",
-      "Google Analytics + Search Console",
-      "2 rounds of revisions",
-      "Delivery in 14 days",
-    ],
-    cta: "Most popular",
-    featured: true,
-  },
-  {
-    n: "03",
-    name: "Growth Package",
-    price: "₹14,999+",
-    tagline: "Website + brand + marketing.",
-    features: [
-      "Everything in Business",
-      "Logo + brand identity kit",
-      "Social media templates",
-      "Monthly SEO + content support",
-      "Ads setup (Meta / Google)",
-      "Priority support",
-      "Custom scope on request",
-    ],
-    cta: "Scale up",
-    featured: false,
-  },
-];
+import { useCompanyStore } from "../lib/store";
 
 export function Pricing() {
+  const { packages } = useCompanyStore();
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -107,7 +56,7 @@ export function Pricing() {
         </div>
 
         <div className="mt-20 grid gap-6 md:grid-cols-3">
-          {PACKAGES.map((p) => (
+          {packages.map((p) => (
             <article
               key={p.n}
               data-pack

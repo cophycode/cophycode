@@ -1,9 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import work1 from "../assets/work-1.jpg";
-import work2 from "../assets/work-2.jpg";
-import work3 from "../assets/work-3.jpg";
-import work4 from "../assets/work-4.jpg";
+import { useCompanyStore } from "../lib/store";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -17,31 +14,15 @@ export const Route = createFileRoute("/projects")({
   component: ProjectsPage,
 });
 
-type Project = {
-  id: string; n: string; title: string; client: string; year: string;
-  tag: "Website" | "Branding" | "SEO" | "Graphic";
-  img: string;
-};
-
-const PROJECTS: Project[] = [
-  { id: "verra",     n: "01", title: "Verra Studio",        client: "Verra Co.",         year: "2025", tag: "Website",  img: work1 },
-  { id: "northbean", n: "02", title: "Northbean Coffee",    client: "Northbean Roasters",year: "2025", tag: "Website",  img: work2 },
-  { id: "lumen",     n: "03", title: "Lumen Wellness",      client: "Lumen Labs",        year: "2024", tag: "Branding", img: work3 },
-  { id: "helio",     n: "04", title: "Helio Magazine CMS",  client: "Helio Press",       year: "2024", tag: "Website",  img: work4 },
-  { id: "field",     n: "05", title: "Field Notes Identity",client: "Field Studio",      year: "2024", tag: "Branding", img: work1 },
-  { id: "noor",      n: "06", title: "Noor Boutique SEO",   client: "Noor Hospitality",  year: "2025", tag: "SEO",      img: work3 },
-  { id: "campus",    n: "07", title: "Campus Fest Posters", client: "Student Council",   year: "2024", tag: "Graphic",  img: work2 },
-  { id: "atlas",     n: "08", title: "Atlas Studio Brand",  client: "Atlas Studio",      year: "2025", tag: "Branding", img: work4 },
-];
-
 const FILTERS = ["All", "Website", "Branding", "SEO", "Graphic"] as const;
 
 function ProjectsPage() {
+  const { projects } = useCompanyStore();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const gridRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
 
-  const visible = PROJECTS.filter((p) => filter === "All" || p.tag === filter);
+  const visible = projects.filter((p) => filter === "All" || p.tag === filter);
 
   useEffect(() => {
     if (!titleRef.current) return;
@@ -138,6 +119,9 @@ function ProjectsPage() {
                   alt={p.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = "https://placehold.co/600x800/18181b/d4ff3f?text=Image+Error";
+                  }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/0 to-ink/0" />
               </div>

@@ -1,19 +1,13 @@
 import { useEffect, useRef } from "react";
-import work1 from "../assets/work-1.jpg";
-import work2 from "../assets/work-2.jpg";
-import work3 from "../assets/work-3.jpg";
-import work4 from "../assets/work-4.jpg";
-
-const PROJECTS = [
-  { n: "01", title: "Verra Studio", tag: "Website · Branding", year: "2025", img: work1 },
-  { n: "02", title: "Northbean Coffee", tag: "E-commerce · SEO", year: "2025", img: work2 },
-  { n: "03", title: "Lumen Wellness", tag: "Website · Identity", year: "2024", img: work3 },
-  { n: "04", title: "Helio Magazine", tag: "Editorial · CMS", year: "2024", img: work4 },
-];
+import { useCompanyStore } from "../lib/store";
 
 export function FeaturedWork() {
+  const { projects } = useCompanyStore();
   const trackRef = useRef<HTMLDivElement | null>(null);
   const wrapRef = useRef<HTMLElement | null>(null);
+
+  const featured = projects.filter(p => p.featured);
+  const displayedProjects = featured.length > 0 ? featured : projects.slice(0, 4);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -71,9 +65,9 @@ export function FeaturedWork() {
       </div>
 
       <div ref={trackRef} className="flex w-max gap-6 px-6 will-change-transform md:gap-10 md:px-10">
-        {PROJECTS.map((p, i) => (
+        {displayedProjects.map((p, i) => (
           <article
-            key={p.n}
+            key={p.id}
             data-cursor="view"
             data-cursor-text="View"
             className={`group relative shrink-0 overflow-hidden rounded-sm border border-border bg-card transition-transform duration-700 ${
@@ -89,6 +83,9 @@ export function FeaturedWork() {
                 width={1280}
                 height={1600}
                 className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = "https://placehold.co/600x800/18181b/d4ff3f?text=Image+Error";
+                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-40" />
               <div className="absolute left-5 top-5 flex items-center gap-2">

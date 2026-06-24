@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MagneticButton } from "../components/MagneticButton";
+import { useCompanyStore } from "../lib/store";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
+  const { details } = useCompanyStore();
   const [sent, setSent] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
 
@@ -83,36 +85,38 @@ function Contact() {
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Email</p>
               <a
-                href="mailto:hello@cophycode.com"
+                href={`mailto:${details.contact.email}`}
                 data-cursor="link"
                 data-cursor-text="Copy"
                 className="mt-2 block font-display text-3xl text-cream"
               >
-                hello@cophycode.com
+                {details.contact.email}
               </a>
             </div>
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">WhatsApp</p>
               <a
-                href="#"
+                href={details.contact.whatsapp.startsWith("http") ? details.contact.whatsapp : `https://wa.me/${details.contact.whatsapp.replace(/[^0-9]/g, "")}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-cursor="link"
                 data-cursor-text="Chat"
                 className="mt-2 block font-display text-2xl text-cream"
               >
-                +91 · on request
+                {details.contact.whatsapp}
               </a>
             </div>
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Studio</p>
-              <p className="mt-2 text-cream">Remote · India</p>
-              <p className="text-sm text-muted-foreground">GMT +5:30</p>
+              <p className="mt-2 text-cream">{details.contact.location}</p>
+              <p className="text-sm text-muted-foreground">{details.contact.timezone}</p>
             </div>
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Elsewhere</p>
               <ul className="mt-2 space-y-1 text-cream">
-                <li><a href="#" data-cursor="hover">Instagram ↗</a></li>
-                <li><a href="#" data-cursor="hover">LinkedIn ↗</a></li>
-                <li><a href="#" data-cursor="hover">Dribbble ↗</a></li>
+                <li><a href={details.contact.instagram} target="_blank" rel="noopener noreferrer" data-cursor="hover">Instagram ↗</a></li>
+                <li><a href={details.contact.linkedin} target="_blank" rel="noopener noreferrer" data-cursor="hover">LinkedIn ↗</a></li>
+                <li><a href={details.contact.dribbble} target="_blank" rel="noopener noreferrer" data-cursor="hover">Dribbble ↗</a></li>
               </ul>
             </div>
           </div>

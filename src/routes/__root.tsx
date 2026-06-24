@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
 } from "@tanstack/react-router";
 import { useEffect } from "react";
 
@@ -109,17 +110,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isAdmin = pathname.startsWith("/admin");
 
   return (
     <QueryClientProvider client={queryClient}>
       <SmoothScroll>
         <Loader />
-        <Cursor />
-        <Nav />
+        {!isAdmin && <Cursor />}
+        {!isAdmin && <Nav />}
         <main>
           <Outlet />
         </main>
-        <Footer />
+        {!isAdmin && <Footer />}
       </SmoothScroll>
     </QueryClientProvider>
   );
