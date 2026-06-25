@@ -44,9 +44,11 @@ export const Route = createFileRoute("/admin")({
 
 function AdminPage() {
   const [authenticated, setAuthenticated] = useState(false);
+  const [email, setEmail] = useState("admin@cophycode.com");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState("");
+  const [loadingAuth, setLoadingAuth] = useState(false);
   
   // Tab control
   const [activeTab, setActiveTab] = useState<"overview" | "details" | "projects" | "packages" | "security">("overview");
@@ -56,6 +58,7 @@ function AdminPage() {
     projects,
     details,
     packages,
+    loading: loadingStore,
     addProject,
     updateProject,
     deleteProject,
@@ -68,20 +71,22 @@ function AdminPage() {
     setAuthenticated(checkIsAuthenticated());
   }, []);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (login(password)) {
+    setLoadingAuth(true);
+    setLoginError("");
+    const success = await login(password, email);
+    setLoadingAuth(false);
+    if (success) {
       setAuthenticated(true);
-      setLoginError("");
       toast.success("Welcome back! Authenticated successfully.");
     } else {
-      setLoginError("Invalid password. Please try again.");
-      toast.error("Authentication failed.");
+      setLoginError("Invalid email/password. Please try again.");
     }
   };
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     setAuthenticated(false);
     setPassword("");
     toast.info("Logged out successfully.");
@@ -93,10 +98,14 @@ function AdminPage() {
     setDetailForm(details);
   }, [details]);
 
-  const handleSaveDetails = (e: React.FormEvent) => {
+  const handleSaveDetails = async (e: React.FormEvent) => {
     e.preventDefault();
-    updateDetails(detailForm);
-    toast.success("Agency details updated successfully!");
+    try {
+      await updateDetails(detailForm);
+      toast.success("Agency details updated successfully!");
+    } catch (err: any) {
+      toast.error("Failed to update details.");
+    }
   };
 
   // Projects Modal/Editor State
@@ -137,27 +146,35 @@ function AdminPage() {
     setProjectModalOpen(true);
   };
 
-  const handleProjectSubmit = (e: React.FormEvent) => {
+  const handleProjectSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!projectForm.title || !projectForm.client || !projectForm.img) {
       toast.error("Please fill in all required fields, including the image link.");
       return;
     }
 
-    if (editingProjectId) {
-      updateProject(editingProjectId, projectForm);
-      toast.success(`Project "${projectForm.title}" updated successfully!`);
-    } else {
-      addProject(projectForm);
-      toast.success(`Project "${projectForm.title}" added successfully!`);
+    try {
+      if (editingProjectId) {
+        await updateProject(editingProjectId, projectForm);
+        toast.success(`Project "${projectForm.title}" updated successfully!`);
+      } else {
+        await addProject(projectForm);
+        toast.success(`Project "${projectForm.title}" added successfully!`);
+      }
+      setProjectModalOpen(false);
+    } catch (err) {
+      // toast is already handled in store
     }
-    setProjectModalOpen(false);
   };
 
-  const handleDeleteProject = (id: string, name: string) => {
+  const handleDeleteProject = async (id: string, name: string) => {
     if (confirm(`Are you sure you want to delete "${name}"?`)) {
-      deleteProject(id);
-      toast.success("Project deleted successfully.");
+      try {
+        await deleteProject(id);
+        toast.success("Project deleted successfully.");
+      } catch (err) {
+        // toast is already handled in store
+      }
     }
   };
 
@@ -176,10 +193,14 @@ function AdminPage() {
     setPackagesForm(updated);
   };
 
-  const handleSavePackages = (e: React.FormEvent) => {
+  const handleSavePackages = async (e: React.FormEvent) => {
     e.preventDefault();
-    updatePackages(packagesForm);
-    toast.success("Pricing packages saved successfully!");
+    try {
+      await updatePackages(packagesForm);
+      toast.success("Pricing packages saved successfully!");
+    } catch (err) {
+      // toast handled in store
+    }
   };
 
   // Security Form State
@@ -187,23 +208,24 @@ function AdminPage() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const handlePasswordChange = (e: React.FormEvent) => {
+  const handlePasswordChange = async (e: React.FormEvent) => {
     e.preventDefault();
     if (newPassword !== confirmPassword) {
       toast.error("New passwords do not match.");
       return;
     }
-    if (newPassword.length < 4) {
-      toast.error("Password must be at least 4 characters long.");
+    if (newPassword.length < 6) {
+      toast.error("Password must be at least 6 characters long.");
       return;
     }
-    if (changePassword(oldPassword, newPassword)) {
+    setLoadingAuth(true);
+    const success = await changePassword(newPassword);
+    setLoadingAuth(false);
+    if (success) {
       toast.success("Password changed successfully! Keep it safe.");
       setOldPassword("");
       setNewPassword("");
       setConfirmPassword("");
-    } else {
-      toast.error("Incorrect current password.");
     }
   };
 
@@ -228,7 +250,21 @@ function AdminPage() {
           <form onSubmit={handleLogin} className="mt-8 space-y-6">
             <div className="relative">
               <label className="text-xs uppercase tracking-[0.3em] text-muted-foreground block mb-2">
-                Enter Password
+                Email Address
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full border-b border-border bg-transparent py-3 text-xl text-cream outline-none focus:border-acid transition"
+                placeholder="admin@cophycode.com"
+              />
+            </div>
+
+            <div className="relative">
+              <label className="text-xs uppercase tracking-[0.3em] text-muted-foreground block mb-2 mt-4">
+                Password
               </label>
               <div className="relative">
                 <input
@@ -259,18 +295,25 @@ function AdminPage() {
               <Info className="h-5 w-5 text-acid shrink-0" />
               <div>
                 <p className="font-mono text-acid font-bold uppercase tracking-wider mb-1">
-                  Default Credentials
+                  Supabase Credentials
                 </p>
-                <p>The default password is <code className="bg-ink px-1.5 py-0.5 rounded text-acid">admin</code>. You can change this in the Settings tab later.</p>
+                <p>Log in with the email and password you created in your Supabase Auth dashboard.</p>
               </div>
             </div>
 
             <button
               type="submit"
-              className="w-full py-4 text-sm font-bold uppercase tracking-[0.2em] rounded-sm bg-acid text-ink hover:opacity-90 active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-2"
+              disabled={loadingAuth}
+              className="w-full py-4 text-sm font-bold uppercase tracking-[0.2em] rounded-sm bg-acid text-ink hover:opacity-90 active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Lock className="h-4 w-4" />
-              Unlock Console
+              {loadingAuth ? (
+                <span>Unlocking...</span>
+              ) : (
+                <>
+                  <Lock className="h-4 w-4" />
+                  <span>Unlock Console</span>
+                </>
+              )}
             </button>
           </form>
         </div>
@@ -355,9 +398,15 @@ function AdminPage() {
 
         {/* Dynamic Panel Content */}
         <main className="lg:col-span-9 space-y-8 animate-fadeIn">
-          
-          {/* TAB: OVERVIEW */}
-          {activeTab === "overview" && (
+          {loadingStore ? (
+            <div className="flex h-64 flex-col items-center justify-center text-muted-foreground gap-3">
+              <div className="h-6 w-6 animate-spin rounded-full border-2 border-acid border-t-transparent"></div>
+              <span className="font-mono text-xs uppercase tracking-widest animate-pulse">Syncing with Supabase...</span>
+            </div>
+          ) : (
+            <>
+              {/* TAB: OVERVIEW */}
+              {activeTab === "overview" && (
             <div className="space-y-8">
               <div>
                 <h2 className="font-display text-4xl text-cream md:text-5xl">Dashboard Overview</h2>
@@ -1111,7 +1160,8 @@ function AdminPage() {
               </div>
             </form>
           )}
-
+            </>
+          )}
         </main>
       </div>
     </div>

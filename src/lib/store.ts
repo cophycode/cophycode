@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { supabase } from "./supabaseClient";
+import { toast } from "sonner";
 import work1 from "../assets/work-1.jpg";
 import work2 from "../assets/work-2.jpg";
 import work3 from "../assets/work-3.jpg";
@@ -54,7 +56,7 @@ export interface PricingPackage {
   featured: boolean;
 }
 
-const DEFAULT_PROJECTS: Project[] = [
+export const DEFAULT_PROJECTS: Project[] = [
   { id: "verra",     n: "01", title: "Verra Studio",        client: "Verra Co.",         year: "2025", tag: "Website",  img: work1, featured: true },
   { id: "northbean", n: "02", title: "Northbean Coffee",    client: "Northbean Roasters",year: "2025", tag: "Website",  img: work2, featured: true },
   { id: "lumen",     n: "03", title: "Lumen Wellness",      client: "Lumen Labs",        year: "2024", tag: "Branding", img: work3, featured: true },
@@ -65,7 +67,7 @@ const DEFAULT_PROJECTS: Project[] = [
   { id: "atlas",     n: "08", title: "Atlas Studio Brand",  client: "Atlas Studio",      year: "2025", tag: "Branding", img: work4, featured: false },
 ];
 
-const DEFAULT_DETAILS: CompanyDetails = {
+export const DEFAULT_DETAILS: CompanyDetails = {
   name: "cophycode",
   tagline: "Design. Develop. Grow.",
   established: "2025",
@@ -95,7 +97,7 @@ const DEFAULT_DETAILS: CompanyDetails = {
   ],
 };
 
-const DEFAULT_PACKAGES: PricingPackage[] = [
+export const DEFAULT_PACKAGES: PricingPackage[] = [
   {
     n: "01",
     name: "Launch Website",
@@ -148,27 +150,13 @@ const DEFAULT_PACKAGES: PricingPackage[] = [
   },
 ];
 
-// LocalStorage Keys
 const KEYS = {
   PROJECTS: "cophycode_projects",
   DETAILS: "cophycode_details",
   PACKAGES: "cophycode_packages",
-  PASSWORD_HASH: "cophycode_password_hash",
 };
 
-// Simple hashing for client-side password protection (fallback helper)
-const getPasswordHash = (password: string): string => {
-  // Simple hashing algorithm since we are on frontend client only.
-  let hash = 0;
-  for (let i = 0; i < password.length; i++) {
-    const char = password.charCodeAt(i);
-    hash = (hash << 5) - hash + char;
-    hash |= 0; // Convert to 32bit integer
-  }
-  return hash.toString(36);
-};
-
-// Initialize Store
+// Initialize Store Fallback values
 const initializeStore = () => {
   if (typeof window === "undefined") return;
   if (!localStorage.getItem(KEYS.PROJECTS)) {
@@ -179,10 +167,6 @@ const initializeStore = () => {
   }
   if (!localStorage.getItem(KEYS.PACKAGES)) {
     localStorage.setItem(KEYS.PACKAGES, JSON.stringify(DEFAULT_PACKAGES));
-  }
-  if (!localStorage.getItem(KEYS.PASSWORD_HASH)) {
-    // Default password is "admin"
-    localStorage.setItem(KEYS.PASSWORD_HASH, getPasswordHash("admin"));
   }
 };
 
@@ -201,81 +185,122 @@ const notify = () => {
   listeners.forEach((l) => l());
 };
 
-// Getters and Setters
-export const getProjects = (): Project[] => {
+// Local cache getters/setters
+export const getLocalProjects = (): Project[] => {
   if (typeof window === "undefined") return DEFAULT_PROJECTS;
   const data = localStorage.getItem(KEYS.PROJECTS);
   return data ? JSON.parse(data) : DEFAULT_PROJECTS;
 };
 
-export const saveProjects = (projects: Project[]) => {
-  localStorage.setItem(KEYS.PROJECTS, JSON.stringify(projects));
-  notify();
-};
-
-export const getDetails = (): CompanyDetails => {
+export const getLocalDetails = (): CompanyDetails => {
   if (typeof window === "undefined") return DEFAULT_DETAILS;
   const data = localStorage.getItem(KEYS.DETAILS);
   return data ? JSON.parse(data) : DEFAULT_DETAILS;
 };
 
-export const saveDetails = (details: CompanyDetails) => {
-  localStorage.setItem(KEYS.DETAILS, JSON.stringify(details));
-  notify();
-};
-
-export const getPackages = (): PricingPackage[] => {
+export const getLocalPackages = (): PricingPackage[] => {
   if (typeof window === "undefined") return DEFAULT_PACKAGES;
   const data = localStorage.getItem(KEYS.PACKAGES);
   return data ? JSON.parse(data) : DEFAULT_PACKAGES;
 };
 
-export const savePackages = (packages: PricingPackage[]) => {
-  localStorage.setItem(KEYS.PACKAGES, JSON.stringify(packages));
-  notify();
-};
-
-// Authentication Helpers
-export const verifyPassword = (password: string): boolean => {
-  if (typeof window === "undefined") return false;
-  const hash = localStorage.getItem(KEYS.PASSWORD_HASH);
-  return hash === getPasswordHash(password);
-};
-
-export const changePassword = (oldPass: string, newPass: string): boolean => {
-  if (!verifyPassword(oldPass)) return false;
-  localStorage.setItem(KEYS.PASSWORD_HASH, getPasswordHash(newPass));
-  return true;
-};
-
+// Supabase Authentication wrappers
 export const checkIsAuthenticated = (): boolean => {
   if (typeof window === "undefined") return false;
   return sessionStorage.getItem("cophycode_admin_session") === "true";
 };
 
-export const login = (password: string): boolean => {
-  if (verifyPassword(password)) {
-    sessionStorage.setItem("cophycode_admin_session", "true");
-    return true;
+export const login = async (password: string, email = "admin@cophycode.com"): Promise<boolean> => {
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
+  if (error) {
+    console.error("Login error:", error.message);
+    toast.error(error.message);
+    return false;
   }
-  return false;
+  sessionStorage.setItem("cophycode_admin_session", "true");
+  return true;
 };
 
-export const logout = () => {
+export const logout = async () => {
   sessionStorage.removeItem("cophycode_admin_session");
+  await supabase.auth.signOut();
+};
+
+export const changePassword = async (newPass: string): Promise<boolean> => {
+  const { error } = await supabase.auth.updateUser({
+    password: newPass
+  });
+  if (error) {
+    console.error("Password update error:", error.message);
+    toast.error("Failed to change password: " + error.message);
+    return false;
+  }
+  return true;
 };
 
 // React hook to make states reactive in components
 export const useCompanyStore = () => {
-  const [projects, setProjectsState] = useState<Project[]>(getProjects);
-  const [details, setDetailsState] = useState<CompanyDetails>(getDetails);
-  const [packages, setPackagesState] = useState<PricingPackage[]>(getPackages);
+  const [projects, setProjectsState] = useState<Project[]>(getLocalProjects);
+  const [details, setDetailsState] = useState<CompanyDetails>(getLocalDetails);
+  const [packages, setPackagesState] = useState<PricingPackage[]>(getLocalPackages);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const loadData = async () => {
+      try {
+        setLoading(true);
+        // Fetch projects
+        const { data: projData, error: projErr } = await supabase
+          .from("projects")
+          .select("*")
+          .order("n", { ascending: true });
+
+        if (projErr) throw projErr;
+        if (projData && projData.length > 0) {
+          setProjectsState(projData);
+          localStorage.setItem(KEYS.PROJECTS, JSON.stringify(projData));
+        }
+
+        // Fetch details
+        const { data: detData, error: detErr } = await supabase
+          .from("company_details")
+          .select("*")
+          .eq("id", 1)
+          .single();
+
+        if (detErr) throw detErr;
+        if (detData) {
+          setDetailsState(detData);
+          localStorage.setItem(KEYS.DETAILS, JSON.stringify(detData));
+        }
+
+        // Fetch packages
+        const { data: pkgData, error: pkgErr } = await supabase
+          .from("pricing_packages")
+          .select("*")
+          .order("n", { ascending: true });
+
+        if (pkgErr) throw pkgErr;
+        if (pkgData && pkgData.length > 0) {
+          setPackagesState(pkgData);
+          localStorage.setItem(KEYS.PACKAGES, JSON.stringify(pkgData));
+        }
+      } catch (err) {
+        console.error("Error loading data from Supabase, using local fallback:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadData();
+
     const handleUpdate = () => {
-      setProjectsState(getProjects());
-      setDetailsState(getDetails());
-      setPackagesState(getPackages());
+      setProjectsState(getLocalProjects());
+      setDetailsState(getLocalDetails());
+      setPackagesState(getLocalPackages());
     };
 
     const unsubscribe = subscribe(handleUpdate);
@@ -283,48 +308,150 @@ export const useCompanyStore = () => {
   }, []);
 
   // CRUD for Projects
-  const addProject = (project: Omit<Project, "id" | "n">) => {
-    const current = getProjects();
-    const nextNum = (current.length + 1).toString().padStart(2, "0");
+  const addProject = async (project: Omit<Project, "id" | "n">) => {
+    const nextNum = (projects.length + 1).toString().padStart(2, "0");
     const id = project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     const newProject: Project = {
       ...project,
       id,
       n: nextNum,
     };
-    saveProjects([...current, newProject]);
+
+    // Optimistic Update
+    const updated = [...projects, newProject];
+    setProjectsState(updated);
+    localStorage.setItem(KEYS.PROJECTS, JSON.stringify(updated));
+    notify();
+
+    // Supabase Update
+    const { error } = await supabase.from("projects").insert([newProject]);
+    if (error) {
+      console.error("Error adding project to Supabase:", error);
+      toast.error("Failed to save project to Supabase: " + error.message);
+      // Revert optimistic update
+      const reverted = projects.filter((p) => p.id !== id);
+      setProjectsState(reverted);
+      localStorage.setItem(KEYS.PROJECTS, JSON.stringify(reverted));
+      notify();
+      throw error;
+    }
   };
 
-  const updateProject = (id: string, updated: Omit<Project, "id" | "n">) => {
-    const current = getProjects();
-    const updatedList = current.map((p) => {
+  const updateProject = async (id: string, updated: Omit<Project, "id" | "n">) => {
+    const previous = [...projects];
+
+    // Optimistic Update
+    const updatedList = projects.map((p) => {
       if (p.id === id) {
         return { ...p, ...updated };
       }
       return p;
     });
-    saveProjects(updatedList);
+    setProjectsState(updatedList);
+    localStorage.setItem(KEYS.PROJECTS, JSON.stringify(updatedList));
+    notify();
+
+    // Supabase Update
+    const { error } = await supabase
+      .from("projects")
+      .update(updated)
+      .eq("id", id);
+
+    if (error) {
+      console.error("Error updating project in Supabase:", error);
+      toast.error("Failed to update project in Supabase: " + error.message);
+      // Revert
+      setProjectsState(previous);
+      localStorage.setItem(KEYS.PROJECTS, JSON.stringify(previous));
+      notify();
+      throw error;
+    }
   };
 
-  const deleteProject = (id: string) => {
-    const current = getProjects();
-    const filtered = current.filter((p) => p.id !== id);
-    // Re-index project numbers
+  const deleteProject = async (id: string) => {
+    const previous = [...projects];
+
+    // Optimistic Update
+    const filtered = projects.filter((p) => p.id !== id);
     const reIndexed = filtered.map((p, idx) => ({
       ...p,
       n: (idx + 1).toString().padStart(2, "0"),
     }));
-    saveProjects(reIndexed);
+    setProjectsState(reIndexed);
+    localStorage.setItem(KEYS.PROJECTS, JSON.stringify(reIndexed));
+    notify();
+
+    // Supabase Update
+    const { error } = await supabase.from("projects").delete().eq("id", id);
+    if (error) {
+      console.error("Error deleting project from Supabase:", error);
+      toast.error("Failed to delete project from Supabase: " + error.message);
+      // Revert
+      setProjectsState(previous);
+      localStorage.setItem(KEYS.PROJECTS, JSON.stringify(previous));
+      notify();
+      throw error;
+    }
+  };
+
+  const updateDetails = async (newDetails: CompanyDetails) => {
+    const previous = details;
+
+    // Optimistic Update
+    setDetailsState(newDetails);
+    localStorage.setItem(KEYS.DETAILS, JSON.stringify(newDetails));
+    notify();
+
+    // Supabase Update
+    const { error } = await supabase
+      .from("company_details")
+      .update(newDetails)
+      .eq("id", 1);
+
+    if (error) {
+      console.error("Error updating details in Supabase:", error);
+      toast.error("Failed to save details to Supabase: " + error.message);
+      // Revert
+      setDetailsState(previous);
+      localStorage.setItem(KEYS.DETAILS, JSON.stringify(previous));
+      notify();
+      throw error;
+    }
+  };
+
+  const updatePackages = async (newPackages: PricingPackage[]) => {
+    const previous = packages;
+
+    // Optimistic Update
+    setPackagesState(newPackages);
+    localStorage.setItem(KEYS.PACKAGES, JSON.stringify(newPackages));
+    notify();
+
+    // Supabase Update
+    const { error } = await supabase
+      .from("pricing_packages")
+      .upsert(newPackages);
+
+    if (error) {
+      console.error("Error updating packages in Supabase:", error);
+      toast.error("Failed to save packages to Supabase: " + error.message);
+      // Revert
+      setPackagesState(previous);
+      localStorage.setItem(KEYS.PACKAGES, JSON.stringify(previous));
+      notify();
+      throw error;
+    }
   };
 
   return {
     projects,
     details,
     packages,
+    loading,
     addProject,
     updateProject,
     deleteProject,
-    updateDetails: saveDetails,
-    updatePackages: savePackages,
+    updateDetails,
+    updatePackages,
   };
 };
