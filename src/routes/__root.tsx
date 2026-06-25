@@ -4,9 +4,10 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
-  useRouterState,
+  HeadContent,
+  Scripts,
 } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
@@ -14,7 +15,7 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 
-import "../styles.css";
+import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SmoothScroll } from "../components/SmoothScroll";
 import { Cursor } from "../components/Cursor";
@@ -55,10 +56,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         </p>
         <div className="mt-6 flex justify-center gap-2">
           <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
+            onClick={() => { router.invalidate(); reset(); }}
             className="rounded-full bg-acid px-5 py-2 text-xs uppercase tracking-[0.2em] text-ink"
           >
             Try again
@@ -81,48 +79,61 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "cophycode. — Design. Develop. Grow." },
-      {
-        name: "description",
-        content:
-          "cophycode. is a lean creative & digital marketing agency. Websites, branding, SEO and growth for small businesses, startups and creators.",
-      },
+      { name: "description", content: "cophycode. is a lean creative & digital marketing agency. Websites, branding, SEO and growth for small businesses, startups and creators." },
       { name: "author", content: "cophycode." },
       { property: "og:title", content: "cophycode. — Design. Develop. Grow." },
-      {
-        property: "og:description",
-        content: "Websites, branding, SEO and digital marketing — done right.",
-      },
+      { property: "og:description", content: "Websites, branding, SEO and digital marketing — done right." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "twitter:title", content: "cophycode. — Design. Develop. Grow." },
-      {
-        name: "twitter:description",
-        content:
-          "Websites, branding, SEO and digital marketing for small businesses & creators.",
-      },
+      { name: "twitter:description", content: "Websites, branding, SEO and digital marketing for small businesses & creators." },
     ],
+    links: [{ rel: "stylesheet", href: appCss }],
   }),
+  shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
 
+function RootShell({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const pathname = useRouter().state.location.pathname;
   const isAdmin = pathname.startsWith("/admin");
+
+  if (isAdmin) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <Outlet />
+      </QueryClientProvider>
+    );
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
       <SmoothScroll>
         <Loader />
-        {!isAdmin && <Cursor />}
-        {!isAdmin && <Nav />}
+        <Cursor />
+        <Nav />
         <main>
           <Outlet />
         </main>
-        {!isAdmin && <Footer />}
+        <Footer />
       </SmoothScroll>
     </QueryClientProvider>
   );

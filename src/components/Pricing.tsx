@@ -1,15 +1,15 @@
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { MagneticButton } from "./MagneticButton";
-import { useCompanyStore } from "../lib/store";
+import { usePackages } from "../lib/cms";
 
 export function Pricing() {
-  const { packages } = useCompanyStore();
   const ref = useRef<HTMLElement | null>(null);
+  const { data: packages = [] } = usePackages();
 
   useEffect(() => {
     const root = ref.current;
-    if (!root) return;
+    if (!root || packages.length === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let cleanup: (() => void) | undefined;
@@ -37,7 +37,7 @@ export function Pricing() {
       cleanup = () => ctx.revert();
     })();
     return () => cleanup?.();
-  }, []);
+  }, [packages.length]);
 
   return (
     <section ref={ref} id="pricing" className="relative bg-background py-32 md:py-44">
@@ -58,7 +58,7 @@ export function Pricing() {
         <div className="mt-20 grid gap-6 md:grid-cols-3">
           {packages.map((p) => (
             <article
-              key={p.n}
+              key={p.id}
               data-pack
               data-cursor="hover"
               className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-sm border p-8 transition-all duration-500 ${
@@ -78,9 +78,7 @@ export function Pricing() {
                 <h3 className="mt-4 font-display text-4xl text-cream">{p.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{p.tagline}</p>
 
-                <p className="mt-8 font-display text-6xl text-cream">
-                  {p.price}
-                </p>
+                <p className="mt-8 font-display text-6xl text-cream">{p.price}</p>
                 <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
                   One-time · GST extra
                 </p>

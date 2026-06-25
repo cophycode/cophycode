@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { Reveal } from "../components/Reveal";
-import { useCompanyStore } from "../lib/store";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -14,6 +13,13 @@ export const Route = createFileRoute("/about")({
   }),
   component: About,
 });
+
+const STATS = [
+  { v: 38, label: "Websites shipped" },
+  { v: 24, label: "Brands launched" },
+  { v: 96, label: "Avg. PageSpeed" },
+  { v: 7, label: "Day avg. delivery" },
+];
 
 function CountUp({ to }: { to: number }) {
   const ref = useRef<HTMLSpanElement | null>(null);
@@ -45,15 +51,6 @@ function CountUp({ to }: { to: number }) {
 }
 
 function About() {
-  const { details } = useCompanyStore();
-
-  const statsArray = [
-    { v: details.stats.websitesShipped, label: "Websites shipped" },
-    { v: details.stats.brandsLaunched, label: "Brands launched" },
-    { v: details.stats.avgPageSpeed, label: "Avg. PageSpeed" },
-    { v: details.stats.deliveryTime, label: "Day avg. delivery" },
-  ];
-
   return (
     <div className="bg-background pb-32 pt-32">
       <section className="mx-auto max-w-[1600px] px-6 md:px-10">
@@ -72,7 +69,7 @@ function About() {
                 </span>
               </div>
               <div className="absolute bottom-3 left-3 text-[10px] uppercase tracking-[0.3em] text-cream/80">
-                {details.name} · est. {details.established}
+                cophycode · est. 2025
               </div>
             </div>
           </div>
@@ -80,7 +77,7 @@ function About() {
           <div className="space-y-6 text-lg leading-relaxed text-cream/85 md:col-span-7">
             <Reveal>
               <p>
-                <span className="text-cream">{details.name}.</span> is a lean creative
+                <span className="text-cream">cophycode.</span> is a lean creative
                 &amp; digital marketing agency. We help small businesses,
                 creators and student-led brands look as good online as the
                 companies they admire.
@@ -97,7 +94,8 @@ function About() {
             </Reveal>
             <Reveal delay={0.2}>
               <p>
-                {details.description}
+                No bloated retainers, no 12-person meetings. Direct line to the
+                people doing the work — and a clear price before we start.
               </p>
             </Reveal>
           </div>
@@ -106,7 +104,7 @@ function About() {
 
       <section className="mt-32 border-y border-border bg-ink py-20">
         <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-10 px-6 md:grid-cols-4 md:px-10">
-          {statsArray.map((s) => (
+          {STATS.map((s) => (
             <div key={s.label}>
               <p className="font-display text-7xl text-acid md:text-8xl">
                 <CountUp to={s.v} />
@@ -125,7 +123,12 @@ function About() {
           Built for <em className="italic text-acid">small &amp; ambitious</em>
         </h2>
         <ol className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {details.whoWeWorkWith.map((s) => (
+          {[
+            { n: "01", t: "Small businesses", d: "Local shops, salons, restaurants, studios — getting online with confidence." },
+            { n: "02", t: "Startups", d: "Pre-seed to Series A teams that need a landing page, brand or full marketing site." },
+            { n: "03", t: "Creators", d: "Personal brands, coaches and authors who need a serious online home." },
+            { n: "04", t: "Student-led orgs", d: "Clubs, fests and campus startups that punch above their weight." },
+          ].map((s) => (
             <Reveal key={s.n} className="rounded-sm border border-border bg-card p-6">
               <p className="font-mono text-xs text-muted-foreground">{s.n}</p>
               <h3 className="mt-3 font-display text-3xl text-cream">{s.t}</h3>

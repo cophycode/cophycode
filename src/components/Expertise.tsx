@@ -1,50 +1,13 @@
 import { useEffect, useRef } from "react";
-
-const SERVICES = [
-  {
-    n: "01",
-    title: "Web Design & Dev",
-    text: "Fast, modern websites that load in a blink and convert visitors into customers. Built on production-grade stacks.",
-    tags: ["React", "Next.js", "CMS", "Speed"],
-  },
-  {
-    n: "02",
-    title: "Branding & Identity",
-    text: "Logos, visual systems and brand guidelines that make small teams look like industry leaders.",
-    tags: ["Logo", "System", "Guidelines"],
-  },
-  {
-    n: "03",
-    title: "Graphic Design",
-    text: "Social creatives, pitch decks, packaging and print — the everyday visual layer of your brand.",
-    tags: ["Social", "Print", "Decks"],
-  },
-  {
-    n: "04",
-    title: "SEO — Basic & Technical",
-    text: "On-page, technical and content SEO foundations so people actually find what you built.",
-    tags: ["On-page", "Technical", "Audit"],
-  },
-  {
-    n: "05",
-    title: "Digital Marketing",
-    text: "Lean marketing support — campaigns, copy, ads setup and content systems that compound.",
-    tags: ["Ads", "Content", "Email"],
-  },
-  {
-    n: "06",
-    title: "Maintenance & Growth",
-    text: "Ongoing iteration, A/B tests and performance work to keep your site shipping results month over month.",
-    tags: ["Care", "A/B", "Analytics"],
-  },
-];
+import { useServices } from "../lib/cms";
 
 export function Expertise() {
   const ref = useRef<HTMLElement | null>(null);
+  const { data: services = [] } = useServices();
 
   useEffect(() => {
     const root = ref.current;
-    if (!root) return;
+    if (!root || services.length === 0) return;
 
     let cleanup: (() => void) | undefined;
     (async () => {
@@ -92,7 +55,7 @@ export function Expertise() {
       cleanup = () => ctx.revert();
     })();
     return () => cleanup?.();
-  }, []);
+  }, [services.length]);
 
   return (
     <section ref={ref} id="services" className="relative bg-ink py-24 md:py-36">
@@ -105,14 +68,14 @@ export function Expertise() {
             </h2>
           </div>
           <span className="hidden text-sm text-muted-foreground md:block">
-            Six lean offerings · One studio
+            Lean offerings · One studio
           </span>
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((s) => (
+          {services.map((s) => (
             <article
-              key={s.n}
+              key={s.id}
               data-card
               data-cursor="hover"
               className="group relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-sm border border-border bg-card p-8 transition-colors duration-500 hover:border-acid"

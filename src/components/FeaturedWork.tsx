@@ -1,18 +1,16 @@
 import { useEffect, useRef } from "react";
-import { useCompanyStore } from "../lib/store";
+import { useProjects, resolveImg } from "../lib/cms";
 
 export function FeaturedWork() {
-  const { projects } = useCompanyStore();
   const trackRef = useRef<HTMLDivElement | null>(null);
   const wrapRef = useRef<HTMLElement | null>(null);
-
-  const featured = projects.filter(p => p.featured);
-  const displayedProjects = featured.length > 0 ? featured : projects.slice(0, 4);
+  const { data: all = [] } = useProjects();
+  const projects = all.filter((p) => p.featured).slice(0, 4);
 
   useEffect(() => {
     const wrap = wrapRef.current;
     const track = trackRef.current;
-    if (!wrap || !track) return;
+    if (!wrap || !track || projects.length === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let cleanup: (() => void) | undefined;
@@ -45,7 +43,7 @@ export function FeaturedWork() {
       cleanup = () => ctx.revert();
     })();
     return () => cleanup?.();
-  }, []);
+  }, [projects.length]);
 
   return (
     <section id="featured" ref={wrapRef} className="relative overflow-hidden bg-ink py-24">
@@ -65,7 +63,7 @@ export function FeaturedWork() {
       </div>
 
       <div ref={trackRef} className="flex w-max gap-6 px-6 will-change-transform md:gap-10 md:px-10">
-        {displayedProjects.map((p, i) => (
+        {projects.map((p, i) => (
           <article
             key={p.id}
             data-cursor="view"
@@ -77,15 +75,10 @@ export function FeaturedWork() {
           >
             <div className="relative aspect-[3/4] overflow-hidden">
               <img
-                src={p.img}
+                src={resolveImg(p.img)}
                 alt={p.title}
                 loading="lazy"
-                width={1280}
-                height={1600}
                 className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = "https://placehold.co/600x800/18181b/d4ff3f?text=Image+Error";
-                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-40" />
               <div className="absolute left-5 top-5 flex items-center gap-2">
@@ -96,7 +89,9 @@ export function FeaturedWork() {
             <div className="flex items-end justify-between gap-4 p-5">
               <div>
                 <h3 className="font-display text-3xl text-cream md:text-4xl">{p.title}</h3>
-                <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">{p.tag}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                  {p.tag} · {p.client}
+                </p>
               </div>
               <span className="flex h-12 w-12 items-center justify-center rounded-full border border-cream/20 text-cream transition-all group-hover:border-acid group-hover:bg-acid group-hover:text-ink">
                 →

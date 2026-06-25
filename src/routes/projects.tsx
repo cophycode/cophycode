@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { useCompanyStore } from "../lib/store";
+import { useProjects, resolveImg, type ProjectTag } from "../lib/cms";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -15,14 +15,15 @@ export const Route = createFileRoute("/projects")({
 });
 
 const FILTERS = ["All", "Website", "Branding", "SEO", "Graphic"] as const;
+type Filter = (typeof FILTERS)[number];
 
 function ProjectsPage() {
-  const { projects } = useCompanyStore();
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
+  const [filter, setFilter] = useState<Filter>("All");
   const gridRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
+  const { data: projects = [] } = useProjects();
 
-  const visible = projects.filter((p) => filter === "All" || p.tag === filter);
+  const visible = projects.filter((p) => filter === "All" || p.tag === (filter as ProjectTag));
 
   useEffect(() => {
     if (!titleRef.current) return;
@@ -44,7 +45,7 @@ function ProjectsPage() {
 
   useEffect(() => {
     const grid = gridRef.current;
-    if (!grid) return;
+    if (!grid || visible.length === 0) return;
     let cleanup: (() => void) | undefined;
     (async () => {
       const gsapMod = await import("gsap");
@@ -63,7 +64,7 @@ function ProjectsPage() {
       });
     })();
     return () => cleanup?.();
-  }, [filter]);
+  }, [filter, visible.length]);
 
   const title = "Selected Work";
   return (
@@ -115,13 +116,10 @@ function ProjectsPage() {
             >
               <div className="relative aspect-[4/5] overflow-hidden">
                 <img
-                  src={p.img}
+                  src={resolveImg(p.img)}
                   alt={p.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = "https://placehold.co/600x800/18181b/d4ff3f?text=Image+Error";
-                  }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/0 to-ink/0" />
               </div>

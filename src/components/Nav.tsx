@@ -1,6 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { useCompanyStore } from "../lib/store";
 
 const LINKS = [
   { to: "/", label: "Home", n: "01" },
@@ -11,7 +10,6 @@ const LINKS = [
 ] as const;
 
 export function Nav() {
-  const { details } = useCompanyStore();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -37,7 +35,7 @@ export function Nav() {
           data-cursor="hover"
           className="flex items-baseline gap-1 font-display text-2xl leading-none tracking-tight text-cream"
         >
-          <span>{details.name}</span>
+          <span>cophycode</span>
           <span className="text-acid">.</span>
         </Link>
 

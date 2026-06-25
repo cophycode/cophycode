@@ -1,10 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { MagneticButton } from "./MagneticButton";
-import { useCompanyStore } from "../lib/store";
 
 export function Hero() {
-  const { details } = useCompanyStore();
   const rootRef = useRef<HTMLElement | null>(null);
   const headlineRef = useRef<HTMLDivElement | null>(null);
   const orbRef = useRef<HTMLDivElement | null>(null);
@@ -99,37 +97,25 @@ export function Hero() {
         className="flex items-start justify-between text-xs uppercase tracking-[0.3em] text-muted-foreground"
         style={{ opacity: 0 }}
       >
-        <span>{details.name} · {details.subtitle}</span>
+        <span>cophycode · Vol. 01</span>
         <span className="hidden md:block">Lean Creative & Marketing Agency</span>
-        <span>Est. {details.established}</span>
+        <span>Est. 2025</span>
       </div>
 
       <div className="relative mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-12 items-end gap-6 pb-12">
         <div ref={headlineRef} className="col-span-12 md:col-span-9">
           <h1 className="font-display text-[clamp(3.6rem,13vw,15rem)] leading-[0.84] tracking-[-0.04em] text-cream">
-            {details.tagline.split(".").map((p) => p.trim()).filter(Boolean)[0] && (
-              <span className="block overflow-hidden">
-                <span data-frag className="inline-block">
-                  {details.tagline.split(".").map((p) => p.trim()).filter(Boolean)[0]}.
-                </span>
+            <span className="block overflow-hidden">
+              <span data-frag className="inline-block">Design.</span>
+            </span>
+            <span className="block overflow-hidden">
+              <span data-frag className="inline-block pl-[10%]">
+                <em className="italic text-acid">Develop.</em>
               </span>
-            )}
-            {details.tagline.split(".").map((p) => p.trim()).filter(Boolean)[1] && (
-              <span className="block overflow-hidden">
-                <span data-frag className="inline-block pl-[10%]">
-                  <em className="italic text-acid">
-                    {details.tagline.split(".").map((p) => p.trim()).filter(Boolean)[1]}.
-                  </em>
-                </span>
-              </span>
-            )}
-            {details.tagline.split(".").map((p) => p.trim()).filter(Boolean)[2] && (
-              <span className="block overflow-hidden">
-                <span data-frag className="inline-block">
-                  {details.tagline.split(".").map((p) => p.trim()).filter(Boolean)[2]}.
-                </span>
-              </span>
-            )}
+            </span>
+            <span className="block overflow-hidden">
+              <span data-frag className="inline-block">Grow.</span>
+            </span>
           </h1>
         </div>
 
@@ -158,7 +144,9 @@ export function Hero() {
         <div className="max-w-md text-cream/80">
           <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">( About )</p>
           <p className="mt-3 text-base leading-relaxed text-balance">
-            <span className="text-cream">{details.name}.</span> {details.description}
+            <span className="text-cream">cophycode.</span> is a modern digital agency
+            helping small businesses, creators and startups build a strong online
+            presence — websites, branding, and growth, done right.
           </p>
         </div>
 
