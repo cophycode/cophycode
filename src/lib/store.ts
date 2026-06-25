@@ -289,7 +289,10 @@ export const useCompanyStore = () => {
           localStorage.setItem(KEYS.PACKAGES, JSON.stringify(pkgData));
         }
       } catch (err) {
-        console.error("Error loading data from Supabase, using local fallback:", err);
+        console.error("[v0] Error loading data from Supabase:", err);
+        // Use localStorage as fallback only when Supabase is unavailable
+        console.log("[v0] Falling back to localStorage");
+        toast.error("Could not sync with database. Using cached data.");
       } finally {
         setLoading(false);
       }
